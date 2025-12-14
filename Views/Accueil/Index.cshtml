@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Accueil - KIN Reservation";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Bienvenue sur KIN Reservation</h1>
+    <p>Votre plateforme professionnelle de réservation de salles.</p>
+    
+    <div class="mt-5">
+        <h2>Accès aux Interfaces</h2>
+        <p>
+            <a asp-area="Administrateur" asp-controller="TableauDeBord" asp-action="Index" class="btn btn-primary btn-lg">Interface Administrateur</a>
+            <a asp-area="Entreprise" asp-controller="TableauDeBord" asp-action="Index" class="btn btn-success btn-lg">Interface Entreprise</a>
+            <a asp-area="Client" asp-controller="Recherche" asp-action="Index" class="btn btn-info btn-lg">Interface Client (Recherche de Salles)</a>
+        </p>
+    </div>
+</div>

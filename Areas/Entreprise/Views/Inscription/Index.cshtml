@@ -1,0 +1,103 @@
+@model KINReservation.Web.ViewModels.InscriptionEntrepriseViewModel
+
+@{
+    ViewData["Title"] = "Inscription Entreprise";
+}
+
+<h1>@ViewData["Title"]</h1>
+<h4>Formulaire d'Inscription pour les Propriétaires de Salles</h4>
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Index" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <h3>Informations du Contact Principal</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Nom" class="control-label"></label>
+                        <input asp-for="Nom" class="form-control" />
+                        <span asp-validation-for="Nom" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Prenom" class="control-label"></label>
+                        <input asp-for="Prenom" class="form-control" />
+                        <span asp-validation-for="Prenom" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Email" class="control-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Telephone" class="control-label"></label>
+                        <input asp-for="Telephone" class="form-control" />
+                        <span asp-validation-for="Telephone" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="mt-4">Informations de l'Entreprise</h3>
+            <div class="form-group">
+                <label asp-for="NomCommercial" class="control-label"></label>
+                <input asp-for="NomCommercial" class="form-control" />
+                <span asp-validation-for="NomCommercial" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RaisonSociale" class="control-label"></label>
+                <input asp-for="RaisonSociale" class="form-control" />
+                <span asp-validation-for="RaisonSociale" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SecteurActivite" class="control-label"></label>
+                <input asp-for="SecteurActivite" class="form-control" />
+                <span asp-validation-for="SecteurActivite" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AdresseSiege" class="control-label"></label>
+                <input asp-for="AdresseSiege" class="form-control" />
+                <span asp-validation-for="AdresseSiege" class="text-danger"></span>
+            </div>
+
+            <h3 class="mt-4">Documents Légaux</h3>
+            <p class="text-muted">Veuillez télécharger les documents requis pour la validation de votre compte par l'administration.</p>
+            <div class="form-group">
+                <label asp-for="RCCM" class="control-label"></label>
+                <input asp-for="RCCM" class="form-control" />
+                <span asp-validation-for="RCCM" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FichierRCCM" class="control-label"></label>
+                <input asp-for="FichierRCCM" type="file" class="form-control" />
+                <span asp-validation-for="FichierRCCM" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IDNAT" class="control-label"></label>
+                <input asp-for="IDNAT" class="form-control" />
+                <span asp-validation-for="IDNAT" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FichierIDNAT" class="control-label"></label>
+                <input asp-for="FichierIDNAT" type="file" class="form-control" />
+                <span asp-validation-for="FichierIDNAT" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-violet-pale">S'inscrire et Soumettre pour Validation</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

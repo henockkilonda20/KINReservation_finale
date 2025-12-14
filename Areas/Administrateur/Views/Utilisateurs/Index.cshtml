@@ -1,0 +1,59 @@
+@model IEnumerable<KINReservation.Web.Models.Utilisateur>
+
+@{
+    ViewData["Title"] = "Gestion des Utilisateurs";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Creer" class="btn btn-violet-pale">Créer un nouvel Utilisateur</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Prenom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Role)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateCreation)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Prenom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Role)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateCreation)
+            </td>
+            <td>
+                <a asp-action="Modifier" asp-route-id="@item.UtilisateurID">Modifier</a> |
+                <a asp-action="Details" asp-route-id="@item.UtilisateurID">Détails</a> |
+                <a asp-action="Supprimer" asp-route-id="@item.UtilisateurID">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

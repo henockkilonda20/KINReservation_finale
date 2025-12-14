@@ -1,0 +1,40 @@
+@model IEnumerable<KINReservation.Web.Models.Salle>
+
+@{
+    ViewData["Title"] = "Mes Salles";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-action="Creer" class="btn btn-violet-pale">Ajouter une Nouvelle Salle</a>
+</p>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                @{
+                    var imagePrincipale = item.Images?.FirstOrDefault(i => i.EstPrincipale)?.CheminFichier ?? "/images/placeholder.jpg";
+                }
+                <img src="@imagePrincipale" class="card-img-top" alt="Image de @item.NomSalle" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">@item.NomSalle</h5>
+                    <p class="card-text">Capacité: @item.CapaciteMaximale personnes</p>
+                    <p class="card-text">Tarif: $@item.TarifJournalierUSD / jour</p>
+                    <p class="card-text"><small class="text-muted">Statut: @(item.EstActive ? "Active" : "Inactive")</small></p>
+                    <a asp-action="Details" asp-route-id="@item.SalleID" class="btn btn-sm btn-info">Détails</a>
+                    <a asp-action="Modifier" asp-route-id="@item.SalleID" class="btn btn-sm btn-secondary">Modifier</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Vous n'avez pas encore enregistré de salle. Cliquez sur "Ajouter une Nouvelle Salle" pour commencer.
+    </div>
+}

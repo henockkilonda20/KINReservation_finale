@@ -1,0 +1,113 @@
+@{
+    ViewData["Title"] = "Choisissez votre profil";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - KIN Reservation</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/custom.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center" style="background-color: #f8f9fa;">
+        <div class="row justify-content-center w-100">
+            <div class="col-md-6 col-lg-5">
+                <div class="card-custom text-center" style="padding: 3rem;">
+                    <!-- Logo -->
+                    <div class="mb-4">
+                        <div class="logo-icon mx-auto" style="width: 80px; height: 80px; background-color: #1a2332; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-building text-white" style="font-size: 2.5rem;"></i>
+                        </div>
+                    </div>
+
+                    <h1 class="h3 fw-bold mb-2">Réserve KIN</h1>
+                    <p class="text-muted mb-5">Réservation de salles à Kinshasa</p>
+
+                    <h2 class="h5 fw-semibold mb-4">Sélectionnez votre profil</h2>
+
+                    <!-- Option Client -->
+                    <a href="@Url.Action("Index", "Accueil", new { area = "Client" })" class="text-decoration-none">
+                        <div class="card mb-3 border-0 shadow-sm" style="border-radius: 12px; transition: all 0.3s ease;">
+                            <div class="card-body p-4 d-flex align-items-center">
+                                <div class="flex-shrink-0 me-3">
+                                    <div style="width: 50px; height: 50px; background-color: rgba(52, 152, 219, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-user text-primary" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 text-start">
+                                    <h3 class="h6 fw-semibold mb-1">Client</h3>
+                                    <p class="text-muted small mb-0">Réserver une salle</p>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-chevron-right text-muted"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Option Entreprise -->
+                    <a href="@Url.Action("Index", "TableauDeBord", new { area = "Entreprise" })" class="text-decoration-none">
+                        <div class="card mb-3 border-0 shadow-sm" style="border-radius: 12px; transition: all 0.3s ease;">
+                            <div class="card-body p-4 d-flex align-items-center">
+                                <div class="flex-shrink-0 me-3">
+                                    <div style="width: 50px; height: 50px; background-color: rgba(52, 152, 219, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-building text-primary" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 text-start">
+                                    <h3 class="h6 fw-semibold mb-1">Entreprise</h3>
+                                    <p class="text-muted small mb-0">Gérer mes salles</p>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-chevron-right text-muted"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Option Administrateur -->
+                    <a href="@Url.Action("Index", "TableauDeBord", new { area = "Admin" })" class="text-decoration-none">
+                        <div class="card mb-4 border-0 shadow-sm" style="border-radius: 12px; transition: all 0.3s ease;">
+                            <div class="card-body p-4 d-flex align-items-center">
+                                <div class="flex-shrink-0 me-3">
+                                    <div style="width: 50px; height: 50px; background-color: rgba(52, 152, 219, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-shield-alt text-primary" style="font-size: 1.5rem;"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 text-start">
+                                    <h3 class="h6 fw-semibold mb-1">Administrateur</h3>
+                                    <p class="text-muted small mb-0">Gérer la plateforme</p>
+                                </div>
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-chevron-right text-muted"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index", "Accueil")" class="text-decoration-none text-muted">
+                            <small>Retour à l'accueil</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+        }
+    </style>
+</body>
+</html>

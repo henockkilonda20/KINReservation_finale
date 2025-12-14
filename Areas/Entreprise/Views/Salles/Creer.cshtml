@@ -1,0 +1,63 @@
+@model KINReservation.Web.ViewModels.SalleViewModel
+
+@{
+    ViewData["Title"] = "Créer une Nouvelle Salle";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Creer" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group">
+                <label asp-for="NomSalle" class="control-label"></label>
+                <input asp-for="NomSalle" class="form-control" />
+                <span asp-validation-for="NomSalle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CapaciteMaximale" class="control-label"></label>
+                <input asp-for="CapaciteMaximale" class="form-control" />
+                <span asp-validation-for="CapaciteMaximale" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TypeEvenement" class="control-label"></label>
+                <input asp-for="TypeEvenement" class="form-control" />
+                <span asp-validation-for="TypeEvenement" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Equipements" class="control-label"></label>
+                <input asp-for="Equipements" class="form-control" />
+                <span asp-validation-for="Equipements" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TarifJournalierUSD" class="control-label"></label>
+                <input asp-for="TarifJournalierUSD" class="form-control" />
+                <span asp-validation-for="TarifJournalierUSD" class="text-danger"></span>
+            </div>
+            
+            <h4 class="mt-4">Images de la Salle</h4>
+            <div class="form-group">
+                <label asp-for="FichiersImages" class="control-label"></label>
+                <input asp-for="FichiersImages" type="file" multiple class="form-control" />
+                <span asp-validation-for="FichiersImages" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-violet-pale">Créer la Salle</button>
+                <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

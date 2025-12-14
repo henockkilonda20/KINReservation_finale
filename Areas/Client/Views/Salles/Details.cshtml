@@ -1,0 +1,94 @@
+@model KINReservation.Web.Models.Salle
+
+@{
+    ViewData["Title"] = Model.NomSalle;
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h1>@Model.NomSalle</h1>
+        <p class="lead">Proposée par: @Model.Entreprise?.NomCommercial</p>
+
+        @* Affichage des images *@
+        <div id="carouselImages" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                @if (Model.Images != null && Model.Images.Any())
+                {
+                    int i = 0;
+                    foreach (var image in Model.Images)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <img src="@image.CheminFichier" class="d-block w-100" alt="Image de @Model.NomSalle" style="height: 400px; object-fit: cover;">
+                        </div>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <div class="carousel-item active">
+                        <img src="/images/placeholder.jpg" class="d-block w-100" alt="Image par défaut" style="height: 400px; object-fit: cover;">
+                    </div>
+                }
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselImages" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Précédent</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselImages" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Suivant</span>
+            </button>
+        </div>
+
+        <h3 class="mt-4">Description</h3>
+        <p>@Model.Description</p>
+
+        <h3 class="mt-4">Informations Clés</h3>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Capacité Maximale:</strong> @Model.CapaciteMaximale personnes</li>
+            <li class="list-group-item"><strong>Types d'Événements:</strong> @Model.TypeEvenement</li>
+            <li class="list-group-item"><strong>Équipements:</strong> @Model.Equipements</li>
+            <li class="list-group-item"><strong>Tarif Journalier:</strong> $@Model.TarifJournalierUSD</li>
+            <li class="list-group-item"><strong>Note Moyenne:</strong> @ViewBag.NoteMoyenne / 5</li>
+        </ul>
+
+        <h3 class="mt-4">Avis des Clients (@(Model.Avis?.Count() ?? 0))</h3>
+        @if (Model.Avis != null && Model.Avis.Any())
+        {
+            @foreach (var avis in Model.Avis!)
+            {
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h5 class="card-title">@avis.Client?.Prenom @avis.Client?.Nom.Substring(0, 1)..</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Note: @avis.Note / 5 - @avis.DateAvis.ToShortDateString()</h6>
+                        <p class="card-text">@avis.Commentaire</p>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Soyez le premier à laisser un avis pour cette salle !</p>
+        }
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 sticky-top" style="top: 20px;">
+            <h4>Réserver cette Salle</h4>
+            <p class="text-success">Vérifiez les disponibilités et réservez en ligne.</p>
+            
+            <form asp-area="Client" asp-controller="Reservation" asp-action="Creer" method="get">
+                <input type="hidden" name="salleId" value="@Model.SalleID" />
+                <div class="form-group mb-3">
+                    <label for="dateDebut">Date de Début</label>
+                    <input type="date" id="dateDebut" name="dateDebut" class="form-control" required />
+                </div>
+                <div class="form-group mb-3">
+                    <label for="dateFin">Date de Fin</label>
+                    <input type="date" id="dateFin" name="dateFin" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-lg btn-violet-pale w-100">Vérifier Disponibilité & Réserver</button>
+            </form>
+        </div>
+    </div>
+</div>

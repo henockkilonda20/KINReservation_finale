@@ -1,0 +1,64 @@
+@model KINReservation.Web.ViewModels.ReservationViewModel
+
+@{
+    ViewData["Title"] = "Réserver la Salle: " + Model.NomSalle;
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="lead">Vérifiez les détails et choisissez votre mode de paiement.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                Détails de la Réservation
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Salle:</strong> @Model.NomSalle</li>
+                <li class="list-group-item"><strong>Début:</strong> @Model.DateEvenementDebut.ToShortDateString()</li>
+                <li class="list-group-item"><strong>Fin:</strong> @Model.DateEvenementFin.ToShortDateString()</li>
+                <li class="list-group-item"><strong>Montant Total:</strong> <span class="text-success display-6">$@Model.MontantTotalUSD</span></li>
+            </ul>
+        </div>
+
+        <form asp-action="Confirmer" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="SalleID" />
+            <input type="hidden" asp-for="NomSalle" />
+            <input type="hidden" asp-for="DateEvenementDebut" />
+            <input type="hidden" asp-for="DateEvenementFin" />
+            <input type="hidden" asp-for="MontantTotalUSD" />
+
+            <h3>Informations Client</h3>
+            <div class="form-group mb-3">
+                <label asp-for="NomClient" class="control-label"></label>
+                <input asp-for="NomClient" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EmailClient" class="control-label"></label>
+                <input asp-for="EmailClient" class="form-control" required />
+            </div>
+
+            <h3 class="mt-4">Choix du Mode de Paiement</h3>
+            <div class="form-group mb-3">
+                <label asp-for="MethodePaiement" class="control-label"></label>
+                <select asp-for="MethodePaiement" class="form-control" required>
+                    <option value="">-- Sélectionner --</option>
+                    <option value="Mobile Money - Orange Money">Mobile Money - Orange Money (Simulé)</option>
+                    <option value="Mobile Money - M-Pesa">Mobile Money - M-Pesa (Simulé)</option>
+                    <option value="Mobile Money - Airtel Money">Mobile Money - Airtel Money (Simulé)</option>
+                    <option value="Carte Bancaire">Carte Bancaire (Simulé)</option>
+                </select>
+                <span asp-validation-for="MethodePaiement" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-lg btn-violet-pale w-100">Payer et Confirmer la Réservation</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

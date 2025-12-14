@@ -1,0 +1,82 @@
+@model KINReservation.Web.Models.Entreprise
+
+@{
+    ViewData["Title"] = "Examen de l'Entreprise: " + Model.NomCommercial;
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <h4>Informations de l'Entreprise</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-3">
+            Nom Commercial
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.NomCommercial)
+        </dd>
+        <dt class = "col-sm-3">
+            Email de Contact
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.Utilisateur.Email)
+        </dd>
+        <dt class = "col-sm-3">
+            RCCM
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.RCCM)
+        </dd>
+        <dt class = "col-sm-3">
+            IDNAT
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.IDNAT)
+        </dd>
+        <dt class = "col-sm-3">
+            Secteur d'Activité
+        </dt>
+        <dd class = "col-sm-9">
+            @Html.DisplayFor(model => model.SecteurActivite)
+        </dd>
+        <dt class = "col-sm-3">
+            Statut de Validation
+        </dt>
+        <dd class = "col-sm-9">
+            @(Model.EstValidee ? "Validée" : "En attente")
+        </dd>
+    </dl>
+
+    <h4>Documents Légaux Soumis</h4>
+    @if (Model.DocumentsLegaux != null && Model.DocumentsLegaux.Any())
+    {
+        <ul class="list-group">
+            @foreach (var doc in Model.DocumentsLegaux)
+            {
+                <li class="list-group-item">
+                    <strong>@doc.TypeDocument:</strong> 
+                    <a href="@doc.CheminFichier" target="_blank">Voir le document</a> 
+                    (Déposé le @doc.DateDepot.ToShortDateString())
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>Aucun document légal soumis.</p>
+    }
+
+    <div class="mt-4">
+        @if (!Model.EstValidee)
+        {
+            <form asp-action="Valider" asp-route-id="@Model.EntrepriseID" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-success">Valider l'Entreprise</button>
+            </form>
+            <form asp-action="Refuser" asp-route-id="@Model.EntrepriseID" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger">Refuser l'Entreprise</button>
+            </form>
+        }
+        <a asp-action="Validation" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+</div>

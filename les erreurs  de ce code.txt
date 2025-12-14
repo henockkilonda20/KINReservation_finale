@@ -1,0 +1,19 @@
+PS C:\Users\henock kilonda\Downloads\KINReservation2.Web> dotnet run
+Utilisation des paramètres de lancement à partir de C:\Users\henock kilonda\Downloads\KINReservation2.Web\Properties\launchSettings.json...
+Génération...
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Views\Reservation\Confirmation.cshtml(9,73): warning CS8602: Déréférencement d'une éventuelle référence null.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Controllers\ReservationController.cs(35,33): error CS9035: Le membre obligatoire 'ReservationViewModel.MethodePaiement' doit être défini dans l’initialiseur d’objet ou le constructeur d’attribut.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Controllers\ReservationController.cs(35,33): error CS9035: Le membre obligatoire 'ReservationViewModel.NomClient' doit être défini dans l’initialiseur d’objet ou le constructeur d’attribut.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Controllers\ReservationController.cs(35,33): error CS9035: Le membre obligatoire 'ReservationViewModel.EmailClient' doit être défini dans l’initialiseur d’objet ou le constructeur d’attribut.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Administrateur\Views\Entreprises\DetailsValidation.cshtml(60,41): error CS1061: 'DocumentLegal' ne contient pas de définition pour 'DateTelechargement' et aucune méthode d'extension accessible 'DateTelechargement' acceptant un premier argument de type 'DocumentLegal' n'a été trouvée (une directive using ou une référence d'assembly est-elle manquante ?)
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Controllers\SallesController.cs(28,44): warning CS8602: Déréférencement d'une éventuelle référence null.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Controllers\ReservationController.cs(81,21): error CS0128: Une variable ou une fonction locale nommée 'client' est déjà définie dans cette portée
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Views\Salles\Details.cshtml(10,40): warning CS8602: Déréférencement d'une éventuelle référence null.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Views\Salles\Details.cshtml(62,49): warning CS8602: Déréférencement d'une éventuelle référence null.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Controllers\SallesController.cs(57,77): warning CS8602: Déréférencement d'une éventuelle référence null.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Client\Views\Salles\Recherche.cshtml(36,47): warning CS8602: Déréférencement d'une éventuelle référence null.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Entreprise\Controllers\SallesController.cs(60,35): warning CS8601: Existence possible d'une assignation de référence null.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Areas\Entreprise\Controllers\InscriptionController.cs(62,37): warning CS8601: Existence possible d'une assignation de référence null.
+C:\Users\henock kilonda\Downloads\KINReservation2.Web\Services\PdfGeneratorService.cs(28,62): warning CS8602: Déréférencement d'une éventuelle référence null.  
+
+La build a échoué. Corrigez les erreurs de la build et réexécutez-la.

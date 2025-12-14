@@ -1,0 +1,54 @@
+@model IEnumerable<KINReservation.Web.Models.Entreprise>
+
+@{
+    ViewData["Title"] = "Validation des Entreprises";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>Liste des entreprises en attente de validation ou non validées.</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom Commercial</th>
+            <th>Email Utilisateur</th>
+            <th>RCCM</th>
+            <th>IDNAT</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NomCommercial)</td>
+            <td>@Html.DisplayFor(modelItem => item.Utilisateur.Email)</td>
+            <td>@Html.DisplayFor(modelItem => item.RCCM)</td>
+            <td>@Html.DisplayFor(modelItem => item.IDNAT)</td>
+            <td>
+                @if (item.EstValidee)
+                {
+                    <span class="badge bg-success">Validée</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">En attente</span>
+                }
+            </td>
+            <td>
+                <a asp-action="DetailsValidation" asp-route-id="@item.EntrepriseID" class="btn btn-sm btn-info">Examiner</a>
+                @if (!item.EstValidee)
+                {
+                    <form asp-action="Valider" asp-route-id="@item.EntrepriseID" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Êtes-vous sûr de vouloir valider cette entreprise ?');">Valider</button>
+                    </form>
+                    <form asp-action="Refuser" asp-route-id="@item.EntrepriseID" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir refuser cette entreprise ? Cette action est irréversible.');">Refuser</button>
+                    </form>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
